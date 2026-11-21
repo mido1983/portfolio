@@ -20,6 +20,17 @@ const BOT_SIGNATURES = [
 ];
 
 export function middleware(request: NextRequest) {
+  if (/^\/resume(?:\.pdf)?\/?$/i.test(request.nextUrl.pathname)) {
+    return new NextResponse("Not Found", {
+      status: 404,
+      headers: {
+        "Content-Type": "text/plain; charset=utf-8",
+        "X-Robots-Tag": "noindex, nofollow, noarchive, nosnippet",
+        "Cache-Control": "no-store"
+      }
+    });
+  }
+
   const userAgent = request.headers.get("user-agent") ?? "";
 
   if (BOT_SIGNATURES.some((signature) => signature.test(userAgent))) {
